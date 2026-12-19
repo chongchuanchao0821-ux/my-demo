@@ -59,6 +59,13 @@ function parse(raw){
  if(jacket&&skus.length===1&&skus[0]===jacket[2]){f.color=jacket[1];f.size=jacket[3]}
  const variant=t.match(/([A-Z]\d[A-Z0-9-]{5,16})[,，]([\u4e00-\u9fa5]{1,8})[,，]/)
  if(variant)f.color=variant[2]
+ const catalogVariant=t.match(/(?:^|\n)([A-Z]\d[A-Z0-9-]{6,20})[,，]([\u4e00-\u9fa5]{1,8})[,，](?:男女同款|男款|女款)[;；,，]?((?:[2-5]?X{0,3}[SL]|M|1\d{2}(?:\/)?(?:[2-5]?X{0,3}[SL]|M)))/)
+ if(catalogVariant){
+   if(!skus.includes(catalogVariant[1]))skus.push(catalogVariant[1])
+   if(skus.length===1)f.style=catalogVariant[1]
+   f.color=catalogVariant[2]
+   f.size=catalogVariant[3]
+ }
  const tb=t.match(/([\u4e00-\u9fa5]{1,6})\d{3,8}[;；](\d{2,3}CM)/)
  if(tb){f.color=tb[1];f.size=tb[2]}
  const shortCodes=values(/(?:规格短码|[\u4e00-\u9fa5]{1,6}(?=\d{3,8};\d{2,3}CM))(\d{3,8})(?!\d)/g)
@@ -133,6 +140,7 @@ function parse(raw){
    }
  }
  let principal=one('本金',/(?:购物金|购物卡|充值卡|卡)?本金(?:抵扣|支付|扣款)?:?\n?[-−]?\n?¥?\n?(\d{1,7}(?:\.\d{1,2})?)(?![\d.]|,\d{3})/g)
+ const creditParts=values(/(?:购物金抵扣|淘金币抵扣|购物金充值权益金|购物金权益金|购物金本金)[^\n]*?(\d{1,7}(?:\.\d{1,2})?)(?![\d.]|,\d{3})/g)
  let cash=one('实付',/(?:实付款金额|实付金额|实付总额|实付款?|实际付款|实际支付(?:金额)?|另付现金|现金支付|支付金额|合计(?!:?\n?\d+[件双个])):?\n?¥?\n?(\d{1,7}(?:\.\d{1,2})?)(?![\d.]|,\d{3})/g)
  const direct=one('总成本',/(?:总成本|采购成本|订单成本|(?:^|\n)成本):?\n?¥?(\d{1,7}(?:\.\d{1,2})?)(?![\d.]|,\d{3})/g)
  // Some album readers emit a block of labels followed by the price column.
@@ -159,13 +167,17 @@ function parse(raw){
    }
  }
  let total=''
- if(principal!==''||cash!==''){
+ if(principal!==''||cash!==''||creditParts.length){
+   if((cash===''||Number(cash)===0)&&creditParts.length)
+     total=(creditParts.reduce((n,x)=>n+cents(x),0)/100).toFixed(2)
    if(principal===''&&(/本金|赠金|权益金/.test(t)||Number(cash)===0))warnings.push('未读到本金，不能把零元支付当成成本')
    else if(!warnings.some(w=>/^本金|^实付/.test(w))){
      total=((Math.round(Number(principal)*100)+Math.round(Number(cash)*100))/100).toFixed(2)
      if(cash==='')warnings.push('仅识别到本金，请确认是否另付现金')
    }
  }
+ if(creditParts.length&&(!cash||Number(cash)===0))
+   total=(creditParts.reduce((n,x)=>n+cents(x),0)/100).toFixed(2)
  if(direct){
    if(total && Number(direct)!==Number(total)){total='';warnings.push('总成本与明细不一致，请手填')}
    else if(Number(direct)>0&&!principal&&!cash)total=Number(direct).toFixed(2)

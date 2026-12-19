@@ -20,7 +20,7 @@ function parse(raw){
  if(ids.length>1)throw Error('检测到多个订单号，请每次只选同一订单')
  if(ids.length)f.orderNo=ids[0]
  const nos=values(/(?:快递单号码?|快递编号|物流单号|物流编号|运单编号|运单号码?|包裹单号|京东快递|韵达快递|中通快递|圆通(?:速递|快递)|申通快递|顺丰(?:速运|快递)|极兔(?:速递|快递)|邮政快递):?\n?([A-Z0-9-]{9,35})/g)
- values(/\b((?:JD[A-Z]{0,4}|SF|YT|ZTO)\d{8,20}(?:-\d+)*)\b/g).forEach(n=>{if(n!==f.orderNo&&!nos.includes(n))nos.push(n)})
+ values(/\b((?:JT|JD[A-Z]{0,4}|SF|YT|ZTO)\d{8,20}(?:-\d+)*)\b/g).forEach(n=>{if(n!==f.orderNo&&!nos.includes(n))nos.push(n)})
  if(nos.length===1)f.expressNo=nos[0]
  if(nos.length>1)warnings.push('多个包裹，请分别填运单和对应成本')
  if(/京东|JD[VX]/.test(t))f.platform='京东'
@@ -36,7 +36,7 @@ function parse(raw){
    f.color=splitStyle[1]
    f.size=splitStyle[4]
  }
- if(!skus.length)values(/(?:^|[^A-Z0-9])([A-Z]{1,4}\d[A-Z0-9-]{4,16})(?=[，,、\n;；]|$)/g).filter(x=>x!==f.orderNo&&!nos.includes(x)&&!/^JD|^SF|^YT/.test(x)).forEach(x=>skus.push(x))
+ if(!skus.length)values(/(?:^|[^A-Z0-9])([A-Z]{1,4}\d[A-Z0-9-]{4,16})(?=[，,、\n;；]|$)/g).filter(x=>x!==f.orderNo&&!nos.includes(x)&&!/^JT|^JD|^SF|^YT/.test(x)).forEach(x=>skus.push(x))
  if(skus.length===1)f.style=skus[0]
  if(f.style&&f.style.includes('[/'))warnings.push('货号含可选后缀，请按吊牌核对')
  if(skus.length>1)warnings.push('多款商品，请分行核对')

@@ -104,7 +104,7 @@ function prefixedTracking(rgba,w,h,options,out,right){
       const a=boxes[run.first-2],b=boxes[run.first-1],after=boxes[run.last+1]
       if(run.r>=Math.round(right*w)-1||run.l-b.r>run.h*.45||b.l-a.r>run.h*.45||after&&after.l-run.r<run.h*.5)continue
       const prefix=classify(view,a,'letter')+classify(view,b,'letter')
-      const carrier={YT:'圆通',SF:'顺丰',JD:'京东'}[prefix]
+      const carrier={YT:'圆通',SF:'顺丰',JD:'京东',JT:'极兔'}[prefix]
       if(carrier&&labels(view,row).includes(carrier))out.add('快递单号 '+prefix+run.value)
     }
   }

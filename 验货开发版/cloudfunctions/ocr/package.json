@@ -1,0 +1,12 @@
+{
+  "name": "ocr",
+  "version": "1.2.2",
+  "private": true,
+  "description": "Order field recognition for the express stock mini program",
+  "main": "index.js",
+  "dependencies": {
+    "@jsquash/jpeg": "1.6.0",
+    "jpeg-js": "0.4.4",
+    "pngjs": "7.0.0"
+  }
+}

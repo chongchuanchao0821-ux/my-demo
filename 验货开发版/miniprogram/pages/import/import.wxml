@@ -1,0 +1,73 @@
+<view class="page">
+  <view class="head">
+    <view class="head-title">Excel 批量导入</view>
+    <view class="head-desc">把整理好的表格发到微信，在这里选文件即可批量录入预订单</view>
+  </view>
+
+  <view wx:if="{{!fileName && !imported}}" class="card intro-card">
+    <view class="step">
+      <view class="step-no">1</view>
+      <view class="step-text">在 Excel 里整理数据，第一行填表头</view>
+    </view>
+    <view class="step">
+      <view class="step-no">2</view>
+      <view class="step-text">另存为 <text class="mono">.xlsx</text> 或 <text class="mono">.csv</text>（UTF-8）</view>
+    </view>
+    <view class="step">
+      <view class="step-no">3</view>
+      <view class="step-text">把文件发到微信任意聊天，再点下面选文件</view>
+    </view>
+
+    <view class="intro-actions">
+      <view class="btn btn-primary" hover-class="btn-hover" bindtap="chooseFile">选择文件</view>
+      <view class="btn btn-ghost btn-second" bindtap="copyTemplate">复制表头模板</view>
+    </view>
+
+    <view class="tip-hint">必须的列：快递单号、款式；其他列可选。表头名称支持常见写法，顺序不限。</view>
+  </view>
+
+  <block wx:if="{{fileName && !imported}}">
+    <view class="card file-card">
+      <view class="file-name">{{fileName}}</view>
+      <picker wx:if="{{sheetNames.length > 1}}" mode="selector" range="{{sheetNames}}" value="{{sheetIndex}}" bindchange="onSheetChange">
+        <view class="sheet-picker">工作表：{{sheetNames[sheetIndex]}} ›</view>
+      </picker>
+      <view class="file-meta">
+        <text>共 {{totalRows}} 行</text>
+        <text class="ok"> · 可导入 {{validCount}}</text>
+        <text class="bad"> · 有问题 {{invalidCount}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{tip}}" class="notice {{validCount > 0 ? '' : 'notice-warn'}}">{{tip}}</view>
+
+    <view wx:if="{{rows.length > 0}}" class="table-card">
+      <scroll-view scroll-x class="table-scroll">
+        <view class="table">
+          <view class="tr th">
+            <view class="td" wx:for="{{headers}}" wx:key="index">{{item}}</view>
+            <view class="td td-status">校验</view>
+          </view>
+          <view class="tr {{row.errors.length > 0 ? 'row-bad' : ''}}" wx:for="{{rows}}" wx:for-item="row" wx:key="index">
+            <view class="td {{cellIndex === 0 ? 'mono' : ''}}" wx:for="{{row.cells}}" wx:for-item="cell" wx:for-index="cellIndex" wx:key="key">{{cell.value}}</view>
+            <view class="td td-status {{row.errors.length > 0 ? 'bad' : 'ok'}}">{{row.errorText || '正常'}}</view>
+          </view>
+        </view>
+      </scroll-view>
+      <view wx:if="{{totalRows > 50}}" class="table-more">仅预览前 50 行，导入会处理全部数据</view>
+    </view>
+
+    <view class="actions">
+      <view class="btn btn-primary" hover-class="btn-hover" bindtap="confirmImport">确认导入 {{validCount}} 条</view>
+      <view class="btn btn-ghost btn-second" bindtap="reset">重新选择文件</view>
+    </view>
+  </block>
+
+  <view wx:if="{{imported}}" class="card result-card">
+    <view class="result-icon">✓</view>
+    <view class="result-title">导入完成</view>
+    <view class="result-desc">成功导入 {{importedCount}} 条{{skippedCount > 0 ? '，跳过 ' + skippedCount + ' 条' : ''}}</view>
+    <view class="btn btn-primary btn-second" bindtap="goList">查看订单列表</view>
+    <view class="btn btn-ghost btn-second" bindtap="reset">继续导入其他文件</view>
+  </view>
+</view>

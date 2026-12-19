@@ -1,0 +1,172 @@
+.login-page {
+  position: relative;
+  min-height: 100vh;
+  padding: 0 48rpx;
+  box-sizing: border-box;
+  background: #F5F6F8;
+  overflow: hidden;
+}
+
+.bg-gradient {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 620rpx;
+  background: linear-gradient(160deg, #165DFF 0%, #4A8BFF 55%, #6FA6FF 100%);
+  border-radius: 0 0 64rpx 64rpx;
+}
+
+.bg-gradient::after {
+  content: '';
+  position: absolute;
+  width: 420rpx;
+  height: 420rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  top: -160rpx;
+  right: -120rpx;
+}
+
+.brand {
+  position: relative;
+  padding: 90rpx 0 60rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.logo {
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 32rpx;
+  background: rgba(255, 255, 255, 0.18);
+  border: 2rpx solid rgba(255, 255, 255, 0.35);
+  color: #fff;
+  font-size: 48rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-title {
+  margin-top: 24rpx;
+  font-size: 46rpx;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 2rpx;
+}
+
+.brand-desc {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.8);
+  letter-spacing: 1rpx;
+}
+
+/* ---------- 表单卡片 ---------- */
+.form-card {
+  position: relative;
+  background: #fff;
+  border-radius: 32rpx;
+  padding: 44rpx 40rpx 36rpx;
+  box-shadow: 0 20rpx 48rpx rgba(22, 93, 255, 0.16);
+}
+
+.mode-title {
+  font-size: 36rpx;
+  font-weight: 700;
+}
+
+.mode-desc {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #86909C;
+}
+
+.input-row {
+  display: flex;
+  align-items: center;
+  margin-top: 32rpx;
+  padding-bottom: 16rpx;
+  border-bottom: 1rpx solid #F2F3F5;
+}
+
+.input-label {
+  width: 90rpx;
+  font-size: 26rpx;
+  color: #4E5969;
+  flex-shrink: 0;
+}
+
+.input {
+  flex: 1;
+  font-size: 30rpx;
+  height: 56rpx;
+  line-height: 56rpx;
+  color: #1D2129;
+}
+
+.eye {
+  font-size: 24rpx;
+  color: #165DFF;
+  padding-left: 16rpx;
+  flex-shrink: 0;
+}
+
+.submit {
+  margin-top: 48rpx;
+  height: 92rpx;
+  border-radius: 22rpx;
+  background: #165DFF;
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: 600;
+  letter-spacing: 4rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12rpx 28rpx rgba(22, 93, 255, 0.28);
+}
+
+.submit-hover {
+  opacity: 0.88;
+}
+
+.submitting {
+  opacity: 0.6;
+}
+
+.switch-row {
+  margin-top: 28rpx;
+  text-align: center;
+  font-size: 26rpx;
+  color: #165DFF;
+}
+
+/* ---------- 提示 ---------- */
+.default-tip {
+  margin-top: 32rpx;
+  padding: 24rpx 28rpx;
+  background: #FFF7E8;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  color: #8B5A00;
+  text-align: center;
+  line-height: 1.7;
+}
+
+.default-sub {
+  font-size: 22rpx;
+  color: #B07A17;
+  margin-top: 6rpx;
+}
+
+.foot {
+  margin-top: 40rpx;
+  padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
+  text-align: center;
+  font-size: 22rpx;
+  color: #AEB4BD;
+}

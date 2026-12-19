@@ -1,0 +1,173 @@
+<view class="page"><navigator url="/pages/check/check" style="padding:24rpx;background:#075d56;color:white;border-radius:18rpx;margin-bottom:20rpx">集中验货　·　分码录入 / 寄售 / 退货　›</navigator>
+  <view class="head">
+    <view class="head-title">扫码入库</view>
+    <view class="head-desc">扫描快递面单条码，核对商品信息后确认入库</view>
+  </view>
+
+  <view class="scanner" hover-class="scanner-hover" bindtap="doScan">
+    <view class="scanner-frame">
+      <view class="corner tl"></view>
+      <view class="corner tr"></view>
+      <view class="corner bl"></view>
+      <view class="corner br"></view>
+      <view class="scan-line"></view>
+    </view>
+    <view class="scanner-text">点此扫描快递单</view>
+    <view class="scanner-sub">支持条形码 / 二维码</view>
+  </view>
+
+  <view class="card ocr-card">
+    <view class="ocr-info">
+      <view class="ocr-title">扫不出来？拍照识别单号</view>
+      <view class="ocr-desc">拍摄快递面单，自动识别上面的快递单号</view>
+    </view>
+    <view class="ocr-btn" hover-class="ocr-btn-hover" bindtap="doOcr">
+      {{ocrLoading ? '识别中…' : '拍照识别'}}
+    </view>
+  </view>
+
+  <view class="card manual-card">
+    <view class="field-head">
+      <view class="field-label">扫不出来？手动输入单号</view>
+    </view>
+    <view class="manual-row">
+      <input
+        class="manual-input mono"
+        placeholder="输入快递单号"
+        placeholder-class="ph"
+        value="{{manualNo}}"
+        bindinput="onManualInput"
+        bindconfirm="queryByInput"
+        confirm-type="search"
+      />
+      <view class="manual-btn" hover-class="manual-btn-hover" bindtap="queryByInput">查询</view>
+    </view>
+  </view>
+
+  <view wx:if="{{notFoundNo}}" class="notfound" bindtap="goAdd">
+    <view class="notfound-main">
+      <view class="notfound-title">无此预订单，请先录入</view>
+      <view class="notfound-desc">单号 <text class="mono">{{notFoundNo}}</text> 未找到，点此去录入</view>
+    </view>
+    <view class="notfound-arrow">›</view>
+  </view>
+
+  <view wx:if="{{recent.length > 0}}" class="card recent-card">
+    <view class="section-title">
+      <text>最近入库</text>
+      <text class="section-sub">共 {{recent.length}} 条</text>
+    </view>
+    <view class="recent-item" wx:for="{{recent}}" wx:key="id">
+      <view class="recent-left">
+        <text class="recent-no mono">{{item.expressNo}}</text>
+        <text class="recent-style">{{item.style}} ×{{item.qty}}</text>
+      </view>
+      <text class="recent-time">{{item.stockedAtText}}</text>
+    </view>
+  </view>
+</view>
+
+<!-- OCR 识别结果选择 -->
+<view wx:if="{{showOcrPanel}}" class="mask" bindtap="closeOcrPanel" catchtouchmove="noop"></view>
+<view wx:if="{{showOcrPanel}}" class="sheet">
+  <view class="sheet-bar"></view>
+  <view class="sheet-head">
+    <text class="sheet-title">选择快递单号</text>
+    <text class="ocr-close" bindtap="closeOcrPanel">关闭</text>
+  </view>
+  <view wx:if="{{ocrTexts.length}}" class="ocr-raw">
+    <text class="ocr-raw-label">识别到的文字</text>
+    <text class="ocr-raw-text">{{ocrRawText}}</text>
+  </view>
+  <view class="ocr-candidates">
+    <view
+      wx:for="{{ocrCandidates}}"
+      wx:key="*this"
+      class="ocr-candidate mono"
+      hover-class="ocr-candidate-hover"
+      data-no="{{item}}"
+      bindtap="pickOcrNo"
+    >{{item}}</view>
+  </view>
+  <view wx:if="{{!ocrCandidates.length}}" class="ocr-empty">未识别到快递单号，可手动输入或重新拍照</view>
+</view>
+
+<!-- 核对面板 -->
+<view wx:if="{{showPanel}}" class="mask" bindtap="closePanel" catchtouchmove="noop"></view>
+<view wx:if="{{showPanel}}" class="sheet">
+  <view class="sheet-bar"></view>
+
+  <view class="sheet-head">
+    <view class="sheet-title">{{order.status === 'stocked' ? '该单已入库' : '核对商品信息'}}</view>
+    <view class="badge {{order.status === 'stocked' ? 'badge-stocked' : 'badge-pending'}}">
+      {{order.status === 'stocked' ? '已入库' : '未入库'}}
+    </view>
+  </view>
+
+  <view wx:if="{{matchTip}}" class="match-tip">
+    <text class="match-tip-dot"></text>
+    <text class="match-tip-text">{{matchTip}}</text>
+  </view>
+
+  <view class="info-list">
+    <view class="info-row">
+      <text class="info-k">快递单号</text>
+      <text class="info-v mono strong">{{order.expressNo}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-k">下单平台</text>
+      <text class="info-v">{{order.platform || '—'}}</text>
+    </view>
+    <view class="info-row" wx:if="{{order.phoneTail}}">
+      <text class="info-k">手机尾号后4位</text>
+      <text class="info-v">{{order.phoneTail}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-k">平台订单号</text>
+      <text class="info-v">{{order.orderNo || '—'}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-k">款式</text>
+      <text class="info-v strong">{{order.style}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-k">尺码 / 颜色</text>
+      <text class="info-v">{{order.size || '—'}} / {{order.color || '—'}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-k">数量</text>
+      <text class="info-v">{{order.qty}} 件</text>
+    </view>
+    <view class="info-row">
+      <text class="info-k">成本价</text>
+      <text class="info-v">¥{{order.costText}} / 件（合计 ¥{{order.totalText}}）</text>
+    </view>
+    <view class="info-row" wx:if="{{order.remark}}">
+      <text class="info-k">备注</text>
+      <text class="info-v">{{order.remark}}</text>
+    </view>
+    <view class="info-row" wx:if="{{order.operatorName || order.operator}}">
+      <text class="info-k">录入人</text>
+      <text class="info-v">{{order.operatorName || order.operator}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-k">录入时间</text>
+      <text class="info-v">{{order.createdAtText}}</text>
+    </view>
+    <view class="info-row" wx:if="{{order.stockedAtText}}">
+      <text class="info-k">入库时间</text>
+      <text class="info-v stocked-text">{{order.stockedAtText}}</text>
+    </view>
+  </view>
+
+  <view class="sheet-actions">
+    <view
+      wx:if="{{order.status === 'pending'}}"
+      class="btn btn-primary"
+      hover-class="btn-hover"
+      bindtap="confirmStock"
+    >确认入库</view>
+    <view wx:else class="btn btn-done">已于 {{order.stockedAtText}} 入库</view>
+  </view>
+</view>
+

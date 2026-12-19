@@ -1,0 +1,216 @@
+.head {
+  padding: 12rpx 8rpx 24rpx;
+}
+
+.head-title {
+  font-size: 42rpx;
+  font-weight: 700;
+}
+
+.head-desc {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: #86909C;
+  line-height: 1.6;
+}
+
+/* ---------- 说明卡 ---------- */
+.intro-card {
+  padding: 28rpx;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+}
+
+.step-no {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  background: #E8F0FF;
+  color: #165DFF;
+  font-size: 24rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 18rpx;
+  flex-shrink: 0;
+}
+
+.step-text {
+  font-size: 27rpx;
+  color: #4E5969;
+}
+
+.intro-actions {
+  margin-top: 32rpx;
+}
+
+.btn-second {
+  margin-top: 20rpx;
+}
+
+.btn-hover {
+  opacity: 0.85;
+}
+
+.tip-hint {
+  margin-top: 24rpx;
+  padding: 20rpx;
+  background: #F7F8FA;
+  border-radius: 14rpx;
+  font-size: 22rpx;
+  color: #86909C;
+  line-height: 1.7;
+}
+
+/* ---------- 文件信息 ---------- */
+.file-card {
+  padding: 24rpx 28rpx;
+}
+
+.file-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  word-break: break-all;
+}
+
+.sheet-picker {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #165DFF;
+}
+
+.file-meta {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #86909C;
+}
+
+.file-meta .ok {
+  color: #00B42A;
+}
+
+.file-meta .bad {
+  color: #F53F3F;
+}
+
+.notice {
+  margin-top: 20rpx;
+  padding: 20rpx 24rpx;
+  background: #E8FFEA;
+  color: #00A024;
+  border-radius: 14rpx;
+  font-size: 24rpx;
+  line-height: 1.6;
+}
+
+.notice-warn {
+  background: #FFF3E6;
+  color: #D47000;
+}
+
+/* ---------- 预览表格 ---------- */
+.table-card {
+  margin-top: 20rpx;
+  background: #fff;
+  border-radius: 20rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 20rpx rgba(29, 33, 41, 0.04);
+}
+
+.table-scroll {
+  width: 100%;
+  white-space: nowrap;
+}
+
+.table {
+  display: inline-block;
+  min-width: 100%;
+}
+
+.tr {
+  display: flex;
+  border-bottom: 1rpx solid #F2F3F5;
+}
+
+.tr.th {
+  background: #F7F8FA;
+}
+
+.td {
+  min-width: 150rpx;
+  padding: 18rpx 16rpx;
+  font-size: 22rpx;
+  color: #4E5969;
+  border-right: 1rpx solid #F2F3F5;
+  max-width: 240rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tr.th .td {
+  color: #1D2129;
+  font-weight: 600;
+}
+
+.td-status {
+  min-width: 240rpx;
+  border-right: none;
+}
+
+.td-status.ok {
+  color: #00B42A;
+}
+
+.td-status.bad {
+  color: #F53F3F;
+}
+
+.row-bad {
+  background: #FFF8F7;
+}
+
+.table-more {
+  padding: 20rpx;
+  text-align: center;
+  font-size: 22rpx;
+  color: #AEB4BD;
+}
+
+.actions {
+  margin-top: 28rpx;
+}
+
+/* ---------- 结果 ---------- */
+.result-card {
+  padding: 56rpx 32rpx;
+  text-align: center;
+}
+
+.result-icon {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background: #E8FFEA;
+  color: #00B42A;
+  font-size: 52rpx;
+  line-height: 100rpx;
+  margin: 0 auto;
+}
+
+.result-title {
+  margin-top: 24rpx;
+  font-size: 36rpx;
+  font-weight: 700;
+}
+
+.result-desc {
+  margin-top: 10rpx;
+  font-size: 26rpx;
+  color: #86909C;
+  margin-bottom: 40rpx;
+}

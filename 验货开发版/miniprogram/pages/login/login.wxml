@@ -1,0 +1,84 @@
+<view class="login-page">
+  <view class="bg-gradient"></view>
+
+  <view class="brand">
+    <view class="logo">快</view>
+    <view class="brand-title">快递入库</view>
+    <view class="brand-desc">扫码入库 · 订单对账</view>
+  </view>
+
+  <view class="form-card">
+    <view class="mode-title">{{mode === 'login' ? '账号登录' : '注册新账号'}}</view>
+    <view class="mode-desc">{{mode === 'login' ? '登录后管理预订单与入库状态' : '新注册账号默认为普通成员'}}</view>
+
+    <view class="input-row">
+      <text class="input-label">账号</text>
+      <input
+        class="input"
+        placeholder="3-20 位字母 / 数字 / 下划线"
+        placeholder-class="ph"
+        value="{{username}}"
+        data-field="username"
+        bindinput="onInput"
+        maxlength="20"
+      />
+    </view>
+
+    <view wx:if="{{mode === 'register'}}" class="input-row">
+      <text class="input-label">昵称</text>
+      <input
+        class="input"
+        placeholder="显示在订单记录上的名字"
+        placeholder-class="ph"
+        value="{{name}}"
+        data-field="name"
+        bindinput="onInput"
+        maxlength="20"
+      />
+    </view>
+
+    <view class="input-row">
+      <text class="input-label">密码</text>
+      <input
+        class="input"
+        password="{{!showPassword}}"
+        placeholder="至少 6 位"
+        placeholder-class="ph"
+        value="{{password}}"
+        data-field="password"
+        bindinput="onInput"
+        maxlength="20"
+      />
+      <text class="eye" bindtap="togglePassword">{{showPassword ? '隐藏' : '显示'}}</text>
+    </view>
+
+    <view wx:if="{{mode === 'register'}}" class="input-row">
+      <text class="input-label">确认</text>
+      <input
+        class="input"
+        password="{{!showPassword}}"
+        placeholder="再次输入密码"
+        placeholder-class="ph"
+        value="{{confirm}}"
+        data-field="confirm"
+        bindinput="onInput"
+        maxlength="20"
+      />
+    </view>
+
+    <view class="submit {{submitting ? 'submitting' : ''}}" hover-class="submit-hover" bindtap="submit">
+      {{mode === 'login' ? '登 录' : '注册并登录'}}
+    </view>
+
+    <view class="switch-row" bindtap="switchMode">
+      {{mode === 'login' ? '还没有账号？立即注册' : '已有账号？返回登录'}}
+    </view>
+  </view>
+
+  <view wx:if="{{showDefaultTip}}" class="default-tip">
+    首次使用可用默认管理员登录：<text class="mono">admin / 123456</text>
+    <view class="default-sub">登录后请到「我的 - 修改密码」及时修改</view>
+  </view>
+
+  <view class="foot">账号与数据均保存在本机，换设备不同步</view>
+</view>

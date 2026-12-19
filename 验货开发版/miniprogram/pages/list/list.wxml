@@ -1,0 +1,98 @@
+<view class="page"><navigator url="/pages/check/check" style="padding:24rpx;background:#075d56;color:white;border-radius:18rpx;margin-bottom:20rpx">集中验货　·　分码录入 / 寄售 / 退货　›</navigator>
+  <view class="sticky-head">
+    <view class="search-box">
+      <view class="search-icon"></view>
+      <input
+        class="search-input"
+        placeholder="搜索快递单号 / 款式 / 订单号"
+        placeholder-class="ph"
+        value="{{keyword}}"
+        bindinput="onSearch"
+        confirm-type="search"
+      />
+      <view wx:if="{{keyword}}" class="search-clear" bindtap="clearKeyword">×</view>
+    </view>
+
+    <view class="seg">
+      <view
+        wx:for="{{segments}}"
+        wx:key="key"
+        class="seg-item {{filter === item.key ? 'active' : ''}}"
+        data-key="{{item.key}}"
+        bindtap="onFilter"
+      >
+        <text>{{item.label}}</text>
+        <text class="seg-count">{{item.count}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{list.length === 0}}" class="empty">
+    <view class="empty-title">{{total === 0 ? '还没有预订单' : '没有符合条件的订单'}}</view>
+    <view>{{total === 0 ? '先到「录入」页登记快递单号吧' : '换个关键词或筛选条件试试'}}</view>
+  </view>
+
+  <view
+    wx:for="{{list}}"
+    wx:key="id"
+    class="order {{item.status === 'stocked' ? 'is-stocked' : 'is-pending'}}"
+    data-id="{{item.id}}"
+    bindtap="toggleExpand"
+  >
+    <view class="order-top">
+      <text class="order-no mono">{{item.expressNo}}</text>
+      <text class="badge {{item.status === 'stocked' ? 'badge-stocked' : 'badge-pending'}}">{{item.statusText}}</text>
+    </view>
+
+    <view class="order-main">
+      <text class="order-style">{{item.style || '未填写款式'}}</text>
+      <view class="order-attrs">
+        <text wx:if="{{item.size}}" class="attr">{{item.size}}</text>
+        <text wx:if="{{item.color}}" class="attr">{{item.color}}</text>
+        <text class="attr qty">×{{item.qty}}</text>
+      </view>
+    </view>
+
+    <view class="order-foot">
+      <text class="order-time">{{item.createdAtText}} 录入{{item.operatorName ? ' · ' + item.operatorName : ''}}</text>
+      <view class="ops" wx:if="{{item.canManage}}">
+        <view class="op" catchtap="openEdit" data-id="{{item.id}}">编辑</view>
+        <view class="op danger" catchtap="removeOrder" data-id="{{item.id}}">删除</view>
+      </view>
+    </view>
+
+    <view wx:if="{{expandedId === item.id}}" class="order-more">
+      <view class="more-row">
+        <text class="more-k">下单平台</text>
+        <text class="more-v">{{item.platform || '—'}}</text>
+      </view>
+      <view class="more-row" wx:if="{{item.phoneTail}}">
+        <text class="more-k">手机尾号后4位</text>
+        <text class="more-v">{{item.phoneTail}}</text>
+      </view>
+      <view class="more-row">
+        <text class="more-k">平台订单号</text>
+        <text class="more-v">{{item.orderNo || '—'}}</text>
+      </view>
+      <view class="more-row">
+        <text class="more-k">成本</text>
+        <text class="more-v">¥{{item.costText}} / 件 · 合计 ¥{{item.totalText}}</text>
+      </view>
+      <view class="more-row" wx:if="{{item.remark}}">
+        <text class="more-k">备注</text>
+        <text class="more-v">{{item.remark}}</text>
+      </view>
+      <view class="more-row" wx:if="{{item.stockedAtText}}">
+        <text class="more-k">入库时间</text>
+        <text class="more-v green">{{item.stockedAtText}}</text>
+      </view>
+      <view class="more-row">
+        <text class="more-k">录入时间</text>
+        <text class="more-v">{{item.createdAtFull}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{list.length > 0}}" class="list-end">共 {{list.length}} 条记录</view>
+</view>
+

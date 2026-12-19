@@ -1,0 +1,103 @@
+<view class="page">
+  <view class="head">
+    <view class="head-title">数据统计</view>
+    <view class="head-desc">一眼看清买了多少、花了多少、哪些货还没到</view>
+  </view>
+
+  <view class="stat-grid">
+    <view class="stat">
+      <text class="stat-num">{{stats.total}}</text>
+      <text class="stat-label">预订单数（单）</text>
+    </view>
+    <view class="stat">
+      <text class="stat-num">{{stats.totalQty}}</text>
+      <text class="stat-label">商品件数（件）</text>
+    </view>
+    <view class="stat highlight">
+      <text class="stat-num">¥{{totalCostText}}</text>
+      <text class="stat-label">总成本</text>
+    </view>
+    <view class="stat pending">
+      <text class="stat-num">{{stats.pendingCount}}</text>
+      <text class="stat-label">未入库（单）</text>
+    </view>
+  </view>
+
+  <view class="card card-pad">
+    <view class="progress-head">
+      <text class="progress-title">入库进度</text>
+      <text class="progress-num">{{stats.stockedCount}} / {{stats.total}} 单</text>
+    </view>
+    <view class="progress-bar">
+      <view class="progress-inner" style="width: {{percent}}%"></view>
+    </view>
+    <view class="progress-foot">
+      <text>已入库 {{stats.stockedQty}} 件</text>
+      <text>待入库 {{stats.pendingQty}} 件</text>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{pendingList.length > 0}}">
+    <view class="section-title">
+      <text>待收货清单</text>
+      <text class="section-sub">{{stats.pendingCount}} 单未入库</text>
+    </view>
+    <view class="pending-item" wx:for="{{pendingList}}" wx:key="id">
+      <view class="pending-main">
+        <text class="pending-no mono">{{item.expressNo}}</text>
+        <text class="pending-style">{{item.style}} ×{{item.qty}}</text>
+      </view>
+      <text class="pending-time">{{item.createdAtText}}</text>
+    </view>
+    <view class="pending-more" wx:if="{{pendingRest > 0}}">还有 {{pendingRest}} 单未展示，可导出查看</view>
+  </view>
+
+  <view class="card card-pad export-card">
+    <view class="section-title">
+      <text>导出对账表</text>
+      <text class="section-sub">Excel 文件</text>
+    </view>
+
+    <view class="export-item" hover-class="export-hover" bindtap="exportAll">
+      <view class="export-icon blue">全</view>
+      <view class="export-text">
+        <view class="export-title">导出全部订单</view>
+        <view class="export-desc">含成本合计与入库时间，适合整体对账</view>
+      </view>
+      <view class="export-arrow">›</view>
+    </view>
+
+    <view class="export-item" hover-class="export-hover" bindtap="exportPending">
+      <view class="export-icon orange">待</view>
+      <view class="export-text">
+        <view class="export-title">导出未入库清单</view>
+        <view class="export-desc">催件 / 核对哪些货还没收到</view>
+      </view>
+      <view class="export-arrow">›</view>
+    </view>
+
+    <view class="export-item" hover-class="export-hover" bindtap="exportStocked">
+      <view class="export-icon green">已</view>
+      <view class="export-text">
+        <view class="export-title">导出已入库清单</view>
+        <view class="export-desc">已到货商品明细</view>
+      </view>
+      <view class="export-arrow">›</view>
+    </view>
+    <view class="export-item" hover-class="export-hover" bindtap="goImport">
+      <view class="export-icon gray">导</view>
+      <view class="export-text">
+        <view class="export-title">批量导入预订单</view>
+        <view class="export-desc">从 Excel / CSV 表格批量录入</view>
+      </view>
+      <view class="export-arrow">›</view>
+    </view>
+  </view>
+
+  <view class="sub-actions">
+    <view class="btn btn-ghost" bindtap="copyCsv">复制数据到剪贴板</view>
+    <view class="btn btn-danger-ghost" bindtap="clearAll">清空全部数据</view>
+  </view>
+
+  <view class="foot-tip">数据保存在本机微信中，卸载或清缓存会丢失，建议定期导出备份</view>
+</view>

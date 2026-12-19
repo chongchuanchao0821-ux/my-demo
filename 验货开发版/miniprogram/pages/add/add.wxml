@@ -1,0 +1,244 @@
+<view class="page"><navigator url="/pages/check/check" style="padding:24rpx;background:#075d56;color:white;border-radius:18rpx;margin-bottom:20rpx">集中验货　·　分码录入 / 寄售 / 退货　›</navigator>
+  <view class="quickbox">
+    <view class="qtitle">快捷录单 · 1.2.8</view>
+    <view>本机读图 · 同一笔订单可选 1 至 6 张，核对后填表</view>
+    <view class="qrow"><view bindtap="chooseOrders">{{busy?'识别中…':'选订单截图'}}</view><view bindtap="pasteOrder">粘贴并识别</view></view>
+    <view class="qtools">
+      <view wx:if="{{!busy}}" bindtap="toggleFast">{{expanded?'收起文字':(raw?'查看 / 修改文字':'手动粘贴文字')}}</view>
+      <view wx:if="{{busy}}" bindtap="cancelRead">停止识别，保留表单</view><view wx:elif="{{!isEdit}}" bindtap="resetForm">清空本单</view>
+    </view>
+    <view wx:for="{{shots}}" wx:key="id" class="qshot">
+      <image src="{{item.file.tempFilePath}}" data-src="{{item.file.tempFilePath}}" bindtap="viewImage" mode="aspectFill"/>
+      <view class="qshot-body">
+        <view class="qstatus {{item.text ? 'qsuccess' : ''}}">第 {{index+1}} 张 · {{item.status}}</view>
+        <view wx:if="{{!busy}}" class="qactions">
+          <text bindtap="viewImage" data-src="{{item.file.tempFilePath}}">看原图</text>
+          <text wx:if="{{item.text}}" bindtap="showShotText" data-i="{{index}}">查看文字</text>
+          <text bindtap="readMore" data-i="{{index}}">读全文</text>
+          <text wx:if="{{shots.length > 1}}" bindtap="reviseShots" data-i="{{index}}">移除</text>
+        </view>
+      </view>
+    </view>
+    <block wx:if="{{expanded && !busy}}">
+      <textarea maxlength="-1" value="{{raw}}" placeholder="粘贴订单详情、商品规格、金额和运单文字" bindinput="textChanged"/>
+      <view class="qgo" bindtap="extract">核对并填表</view>
+    </block>
+    <view wx:if="{{!busy && shots.length && 6 > shots.length}}" class="qmore" bindtap="reviseShots" data-i="-1">＋ 补充同单截图</view>
+    <block wx:if="{{failed}}">
+      <view class="qrow">
+        <view bindtap="retryShots">本机重试</view>
+        <view bindtap="tryCloud">云端重试 {{failed}} 张</view>
+      </view>
+      <view>{{failed === shots.length ? '没有读到可用文字' : '已保留成功的截图'}}。也可在相册里提取文字，点「粘贴并识别」。</view>
+    </block>
+    <view wx:if="{{!busy && raw && !expanded && !applied}}" class="qgo" bindtap="extract">重新核对并填表</view>
+    <view wx:if="{{notice}}" class="qnote">{{notice}}</view>
+  </view>  <view wx:if="{{!isEdit}}"><view class="qmode" bindtap="saveDraft">暂存本机 · 可缺运单</view><view wx:for="{{drafts}}" wx:key="id" class="qchips"><text bindtap="restore" data-i="{{index}}">继续 {{item.form.style}} {{item.form.orderNo || item.form.expressNo}}</text><text bindtap="forget" data-i="{{index}}">移除</text></view></view><view class="head">
+    <view class="head-title">{{isEdit ? '编辑预订单' : '新增预订单'}}</view>
+    <view class="head-desc">{{isEdit ? '修改商品信息后保存，快递单号不可与其他记录重复' : '保存后状态为「未入库」，到货扫码即可变更'}}</view>
+  </view>
+
+  <view class="card">
+    <view class="field">
+      <view class="field-head">
+        <view class="field-label">快递单号<text class="req">*</text></view>
+        <view class="field-actions">
+          <view class="mini-action" bindtap="scanExpressNo">扫码</view>
+          <view class="mini-action" bindtap="ocrExpressNo">{{ocrLoading ? '识别中…' : '拍照识别'}}</view>
+        </view>
+      </view>
+      <input
+        class="field-input mono"
+        placeholder="扫面单或手动输入"
+        placeholder-class="ph"
+        value="{{form.expressNo}}"
+        data-field="expressNo" bindblur="checkEarly"
+        bindinput="onInput"
+        focus="{{focusExpressNo}}"
+        maxlength="40"
+        confirm-type="next"
+      />
+    </view>
+
+    <view class="field">
+      <view class="field-head">
+        <view class="field-label">下单平台</view>
+      </view>
+      <picker mode="selector" range="{{platformOptions}}" value="{{platformIndex}}" bindchange="onPlatformChange">
+        <view class="picker-value {{form.platform ? '' : 'picker-placeholder'}}">{{form.platform || '请选择下单平台'}} ›</view>
+      </picker>
+    </view>
+
+    <view class="qorder">
+      <view class="field">
+        <view class="field-head">
+          <view class="field-label">平台订单号</view>
+        </view>
+        <input
+          class="field-input"
+          placeholder="淘宝 / 拼多多 / 抖音订单号"
+          placeholder-class="ph"
+          value="{{form.orderNo}}"
+          data-field="orderNo"
+          bindinput="onInput"
+          maxlength="64"
+        />
+      </view>
+      <view class="field">
+        <view class="field-head">
+          <view class="field-label">手机尾号后4位</view>
+        </view>
+        <input
+          class="field-input mono"
+          type="number"
+          placeholder="选填 4 位"
+          placeholder-class="ph"
+          value="{{form.phoneTail}}"
+          data-field="phoneTail"
+          bindinput="onInput"
+          maxlength="4"
+        />
+      </view>
+    </view>
+
+    <view class="field">
+      <view class="field-head">
+        <view class="field-label">货号 / 款式（可后补）</view>
+      </view>
+      <input
+        class="field-input"
+        placeholder="输入货号或点下方最近款式"
+        placeholder-class="ph"
+        value="{{form.style}}"
+        data-field="style"
+        bindinput="onInput"
+        maxlength="64"
+      /><view class="qchips"><text wx:if="{{candidate && !form.style}}" data-s="{{candidate}}" bindtap="recentStyle">确认用 {{candidate}} 作货号</text><text wx:for="{{recent}}" wx:key="*this" data-s="{{item}}" bindtap="recentStyle">{{item}}</text></view>
+    </view>
+
+    <view class="field-row">
+      <view class="field">
+        <view class="field-head">
+          <view class="field-label">尺码</view>
+        </view>
+        <input
+          class="field-input"
+          placeholder="如 M"
+          placeholder-class="ph"
+          value="{{form.size}}"
+          data-field="size"
+          bindinput="onInput"
+          maxlength="120"
+        />
+      </view>
+      <view class="field">
+        <view class="field-head">
+          <view class="field-label">颜色</view>
+        </view>
+        <input
+          class="field-input"
+          placeholder="如 雾霾蓝"
+          placeholder-class="ph"
+          value="{{form.color}}"
+          data-field="color"
+          bindinput="onInput"
+          maxlength="120"
+        />
+      </view>
+    </view>
+
+    <view class="field-row">
+      <view class="field">
+        <view class="field-head">
+          <view class="field-label">数量</view>
+        </view>
+        <view class="stepper">
+          <view class="stepper-btn" hover-class="stepper-btn-hover" bindtap="changeQty" data-delta="-1">−</view>
+          <input
+            class="stepper-input"
+            type="number"
+            value="{{form.qty}}"
+            data-field="qty"
+            bindinput="onInput"
+          />
+          <view class="stepper-btn" hover-class="stepper-btn-hover" bindtap="changeQty" data-delta="1">+</view>
+        </view>
+      </view>
+      <view class="field">
+        <view class="field-head">
+          <view class="field-label">{{totalMode?'总成本':'单件成本'}}</view>
+        </view>
+        <view class="cost-wrap">
+          <text class="cost-symbol">¥</text>
+          <input
+            class="field-input"
+            type="digit"
+            placeholder="0.00"
+            placeholder-class="ph"
+            value="{{form.cost}}"
+            data-field="cost"
+            bindinput="onInput"
+          />
+        </view>
+      </view>
+    </view>
+
+    <view class="field">
+      <view class="field-head">
+        <view class="field-label">备注</view>
+      </view>
+      <textarea
+        class="field-textarea"
+        placeholder="选填：买家昵称、特殊要求等"
+        placeholder-class="ph"
+        value="{{form.remark}}"
+        data-field="remark"
+        bindinput="onInput"
+        maxlength="-1"
+        auto-height
+      />
+    </view>
+  </view>
+
+  <view class="qmode" bindtap="costMode">{{totalMode?'按总价填写 · 点此改单价':'按单价填写 · 点此改总价'}}</view><view class="cost-preview">
+    <text class="cost-preview-label">均价 ¥{{average}} · 合计</text>
+    <text class="cost-preview-value mono">¥{{totalPreview}}</text>
+  </view>
+
+  <view class="actions">
+    <view class="btn btn-primary" hover-class="btn-hover" bindtap="save">{{isEdit ? '保存修改' : '保存预订单'}}</view>
+    <view wx:if="{{isEdit}}" class="btn btn-ghost btn-second" bindtap="cancelEdit">取消编辑</view>
+  </view>
+
+  <view class="tips">
+    <text class="tips-dot"></text>
+    <text>快递单号唯一，完全相同的单号会被拦截；京东子母单号保留层级，母单号与子单号可互相检索</text>
+  </view>
+</view>
+
+<!-- OCR 识别结果 -->
+<view wx:if="{{showOcrPanel}}" class="mask" bindtap="closeOcrPanel" catchtouchmove="noop"></view>
+<view wx:if="{{showOcrPanel}}" class="sheet">
+  <view class="sheet-bar"></view>
+  <view class="sheet-head">
+    <text class="sheet-title">识别结果</text>
+    <text class="ocr-close" bindtap="closeOcrPanel">关闭</text>
+  </view>
+  <view wx:if="{{ocrExpressNo}}" class="ocr-quick">
+    <view class="ocr-quick-label">识别到的快递单号</view>
+    <view class="ocr-quick-no mono">{{ocrExpressNo}}</view>
+    <view class="ocr-quick-btn" hover-class="ocr-quick-btn-hover" bindtap="fillOcrExpressNo">填入单号</view>
+  </view>
+  <view class="ocr-text-list">
+    <view class="ocr-text-hint">点选文字可填入款式等字段</view>
+    <view
+      wx:for="{{ocrTexts}}"
+      wx:key="{{index}}"
+      class="ocr-text-item"
+      hover-class="ocr-text-item-hover"
+      data-text="{{item}}"
+      bindtap="fillOcrText"
+    >{{item}}</view>
+  </view>
+  <view wx:if="{{!ocrTexts.length}}" class="ocr-empty">未识别到文字，可重新拍照或手动输入</view>
+</view>

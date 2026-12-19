@@ -1,0 +1,261 @@
+.sticky-head {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #F5F6F8;
+  padding: 4rpx 0 16rpx;
+}
+
+/* ---------- 搜索 ---------- */
+.search-box {
+  display: flex;
+  align-items: center;
+  height: 84rpx;
+  padding: 0 24rpx;
+  background: #fff;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(29, 33, 41, 0.04);
+}
+
+.search-icon {
+  width: 26rpx;
+  height: 26rpx;
+  border: 4rpx solid #C9CDD4;
+  border-radius: 50%;
+  position: relative;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+
+.search-icon::after {
+  content: '';
+  position: absolute;
+  width: 12rpx;
+  height: 4rpx;
+  background: #C9CDD4;
+  border-radius: 4rpx;
+  right: -10rpx;
+  bottom: -2rpx;
+  transform: rotate(45deg);
+}
+
+.search-input {
+  flex: 1;
+  font-size: 28rpx;
+  height: 84rpx;
+  line-height: 84rpx;
+}
+
+.search-clear {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  background: #E5E6EB;
+  color: #fff;
+  font-size: 28rpx;
+  line-height: 38rpx;
+  text-align: center;
+  margin-left: 12rpx;
+}
+
+/* ---------- 筛选 ---------- */
+.seg {
+  display: flex;
+  margin-top: 16rpx;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 8rpx;
+  box-shadow: 0 4rpx 16rpx rgba(29, 33, 41, 0.04);
+}
+
+.seg-item {
+  flex: 1;
+  height: 68rpx;
+  border-radius: 14rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26rpx;
+  color: #4E5969;
+  transition: all 0.18s;
+}
+
+.seg-item.active {
+  background: #165DFF;
+  color: #fff;
+  font-weight: 600;
+}
+
+.seg-count {
+  margin-left: 8rpx;
+  font-size: 22rpx;
+  opacity: 0.7;
+}
+
+/* ---------- 订单卡片 ---------- */
+.order {
+  position: relative;
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 28rpx 28rpx 20rpx 34rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(29, 33, 41, 0.04);
+  overflow: hidden;
+}
+
+.order::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 28rpx;
+  bottom: 28rpx;
+  width: 8rpx;
+  border-radius: 0 8rpx 8rpx 0;
+}
+
+.order.is-pending::before {
+  background: #FF7D00;
+}
+
+.order.is-stocked::before {
+  background: #00B42A;
+}
+
+.order-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.order-no {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1D2129;
+  word-break: break-all;
+  margin-right: 16rpx;
+}
+
+.order-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16rpx;
+}
+
+.order-style {
+  font-size: 28rpx;
+  color: #4E5969;
+  flex: 1;
+  margin-right: 16rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.order-attrs {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.attr {
+  font-size: 22rpx;
+  color: #4E5969;
+  background: #F7F8FA;
+  border-radius: 8rpx;
+  padding: 4rpx 12rpx;
+  margin-left: 8rpx;
+}
+
+.attr.qty {
+  color: #165DFF;
+  background: #E8F0FF;
+  font-weight: 600;
+}
+
+.order-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20rpx;
+  padding-top: 18rpx;
+  border-top: 1rpx solid #F2F3F5;
+}
+
+.order-time {
+  font-size: 22rpx;
+  color: #86909C;
+  flex: 1;
+  margin-right: 12rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ops {
+  display: flex;
+  align-items: center;
+}
+
+.op {
+  font-size: 24rpx;
+  color: #165DFF;
+  padding: 8rpx 16rpx;
+  border-radius: 10rpx;
+  background: #F2F6FF;
+  margin-left: 12rpx;
+}
+
+.op.danger {
+  color: #F53F3F;
+  background: #FFF1F0;
+}
+
+/* ---------- 展开详情 ---------- */
+.order-more {
+  margin-top: 20rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx dashed #E5E6EB;
+  animation: fadeIn 0.18s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.more-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 8rpx 0;
+}
+
+.more-k {
+  font-size: 24rpx;
+  color: #86909C;
+  flex-shrink: 0;
+  margin-right: 24rpx;
+}
+
+.more-v {
+  font-size: 24rpx;
+  color: #4E5969;
+  text-align: right;
+  word-break: break-all;
+}
+
+.more-v.green {
+  color: #00B42A;
+}
+
+.list-end {
+  text-align: center;
+  font-size: 22rpx;
+  color: #C9CDD4;
+  padding: 20rpx 0 10rpx;
+}

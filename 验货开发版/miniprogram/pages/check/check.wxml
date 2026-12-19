@@ -1,0 +1,41 @@
+<view class="work">
+<view class="hero">到家拆包<view class="hint">验货清单仅本机保存 · 不改变原订单状态</view>
+<button bindtap="scan">扫描快递面单</button>
+<view class="row"><input placeholder="输入快递单号" value="{{no}}" data-k="no" bindinput="input"/><button bindtap="open">查包</button></view></view>
+<view wx:if="{{active}}" class="cardx">
+<view class="title">{{active}}</view>
+<view class="warn" wx:if="{{message}}">{{message}}</view>
+<block wx:if="{{!units.length}}">
+<view class="hint">每件输入一个尺码，同码重复填。下一款另加一行。</view>
+<input placeholder="采购账号别名" data-k="form.account" bindinput="input" value="{{form.account}}"/>
+<input placeholder="平台订单号（合包时按行填）" data-k="form.order" bindinput="input" value="{{form.order}}"/>
+<input placeholder="主货号，可到货后补" data-k="form.sku" bindinput="input" value="{{form.sku}}"/>
+<input placeholder="已确认同款的辅助货号（选填）" data-k="form.alias" bindinput="input" value="{{form.alias}}"/>
+<input placeholder="颜色" data-k="form.color" bindinput="input" value="{{form.color}}"/>
+<input placeholder="尺码，如 41 42 43 或 S S M" data-k="form.size" bindinput="input" value="{{form.size}}"/>
+<image wx:if="{{form.photo}}" src="{{form.photo}}" mode="aspectFill"/>
+<view class="row"><button bindtap="photo">实物照片</button><button bindtap="append">加入明细</button></view>
+<view class="line" wx:for="{{rows}}" wx:key="index">{{item.order}} {{item.sku || '待补'}} · {{item.color}} · {{item.size}} <text data-i="{{index}}" bindtap="remove">移除</text></view>
+<input type="digit" placeholder="本包商品总成本（仅本包，不重复填拆单总价）" data-k="total" bindinput="input" value="{{total}}"/>
+<view class="title">{{rows.length}} 件 · 均价 {{average || '—'}}</view>
+<button bindtap="save">保存并开始验货</button><button class="sub" bindtap="reset">清空草稿</button>
+</block>
+<block wx:else>
+<view class="title">共 {{units.length}} 件 · 待验 {{pending}} 件</view>
+<button wx:if="{{pending}}" bindtap="product">扫描鞋盒 / 吊牌条形码</button>
+<view wx:for="{{units}}" wx:key="index" wx:for-item="u" wx:for-index="idx" class="line">
+<image wx:if="{{u.photo}}" src="{{u.photo}}" mode="aspectFill"/>
+<view class="title">{{u.sku || '待补货号'}} · {{u.size}} · {{u.color}}</view>
+<view>{{u.account}} {{u.order}}　¥{{u.price}}　{{u.state}}</view>
+<view wx:if="{{u.alias}}">同款可发 {{u.alias}}</view>
+<view class="hint">{{u.shelf}} {{u.batch}} {{u.reason}} {{u.returnNo}} {{u.refund?'已退 ¥'+u.refund:''}}</view>
+<button wx:if="{{binding ? u.state==='待验' : false}}" bindtap="bind" data-i="{{idx}}">选中此件</button>
+<view class="tools">
+<text wx:if="{{u.state==='待验'}}" bindtap="edit" data-i="{{idx}}" data-k="sku" data-label="补录货号">改货号</text>
+<text wx:if="{{u.state==='待验'}}" bindtap="edit" data-i="{{idx}}" data-k="alias" data-label="确认同款辅助货号">同款号</text>
+<text bindtap="edit" data-i="{{idx}}" data-k="shelf" data-label="货架编号">货架</text>
+<text wx:for="{{u.actions}}" wx:key="*this" data-i="{{idx}}" data-s="{{item}}" bindtap="move">{{item==='已验'?'人工确认已验':item}}</text>
+</view></view></block></view>
+<view class="cardx"><view class="title">本机验货记录</view>
+<view wx:for="{{packs}}" wx:key="no" class="line" data-no="{{item.no}}" bindtap="open">{{item.no}} · {{item.count}} 件<view class="hint">{{item.states}}</view></view></view></view>
+

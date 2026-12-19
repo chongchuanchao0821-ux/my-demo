@@ -1,0 +1,99 @@
+<view class="page">
+  <view class="profile">
+    <view class="avatar">{{initial}}</view>
+    <view class="profile-info">
+      <view class="profile-name">
+        <text>{{user.name}}</text>
+        <text class="role {{isAdmin ? 'role-admin' : ''}}">{{roleText}}</text>
+      </view>
+      <view class="profile-account mono">@{{user.username}}</view>
+    </view>
+  </view>
+
+  <view class="stat-row">
+    <view class="stat-item">
+      <text class="stat-num">{{myCount}}</text>
+      <text class="stat-label">我录入的单</text>
+    </view>
+    <view class="stat-split"></view>
+    <view class="stat-item">
+      <text class="stat-num">{{myQty}}</text>
+      <text class="stat-label">商品件数</text>
+    </view>
+    <view class="stat-split"></view>
+    <view class="stat-item">
+      <text class="stat-num">¥{{myCost}}</text>
+      <text class="stat-label">成本合计</text>
+    </view>
+  </view>
+
+  <view class="sync-card card">
+    <view class="sync-info">
+      <view class="sync-title">数据同步</view>
+      <view class="sync-desc">{{syncStatus}}</view>
+    </view>
+    <view class="sync-btn {{syncing ? 'sync-btn-ing' : ''}}" hover-class="sync-btn-hover" bindtap="syncNow">
+      {{syncing ? '同步中…' : '立即同步'}}
+    </view>
+  </view>
+
+  <view class="card card-flat menu-card">
+    <view class="menu-item" hover-class="menu-hover" bindtap="openPwd">
+      <view class="menu-icon blue">密</view>
+      <view class="menu-text">
+        <view class="menu-title">修改密码</view>
+        <view class="menu-desc">定期更换，避免使用默认密码</view>
+      </view>
+      <view class="menu-arrow">›</view>
+    </view>
+
+    <view wx:if="{{isAdmin}}" class="menu-item" hover-class="menu-hover" bindtap="goAdmin">
+      <view class="menu-icon purple">管</view>
+      <view class="menu-text">
+        <view class="menu-title">用户管理</view>
+        <view class="menu-desc">查看成员、分配角色、重置密码</view>
+      </view>
+      <view class="menu-arrow">›</view>
+    </view>
+
+    <view class="menu-item" hover-class="menu-hover" bindtap="aboutData">
+      <view class="menu-icon gray">数</view>
+      <view class="menu-text">
+        <view class="menu-title">数据说明</view>
+        <view class="menu-desc">数据存在本机，建议定期导出备份</view>
+      </view>
+      <view class="menu-arrow">›</view>
+    </view>
+  </view>
+
+  <view class="logout" hover-class="logout-hover" bindtap="logout">退出登录</view>
+
+  <view class="version">快递入库 v1.0</view>
+</view>
+
+<!-- 修改密码弹层 -->
+<view wx:if="{{showPwd}}" class="mask" bindtap="closePwd" catchtouchmove="noop"></view>
+<view wx:if="{{showPwd}}" class="sheet">
+  <view class="sheet-bar"></view>
+  <view class="sheet-head">
+    <text class="sheet-title">修改密码</text>
+    <text class="eye" bindtap="togglePwdText">{{showPwdText ? '隐藏' : '显示'}}</text>
+  </view>
+
+  <view class="pwd-field">
+    <text class="pwd-label">原密码</text>
+    <input class="pwd-input" password="{{!showPwdText}}" placeholder="当前登录密码" placeholder-class="ph" data-field="old" bindinput="onPwdInput" maxlength="20" />
+  </view>
+  <view class="pwd-field">
+    <text class="pwd-label">新密码</text>
+    <input class="pwd-input" password="{{!showPwdText}}" placeholder="至少 6 位" placeholder-class="ph" data-field="next" bindinput="onPwdInput" maxlength="20" />
+  </view>
+  <view class="pwd-field">
+    <text class="pwd-label">确认新密码</text>
+    <input class="pwd-input" password="{{!showPwdText}}" placeholder="再次输入新密码" placeholder-class="ph" data-field="confirm" bindinput="onPwdInput" maxlength="20" />
+  </view>
+
+  <view class="sheet-actions">
+    <view class="btn btn-primary" hover-class="btn-hover" bindtap="submitPwd">保存新密码</view>
+  </view>
+</view>

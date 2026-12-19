@@ -1,0 +1,51 @@
+{
+  "pages": [
+    "pages/add/add",
+    "pages/scan/scan",
+    "pages/list/list",
+    "pages/export/export",
+    "pages/mine/mine",
+    "pages/login/login",
+    "pages/admin/admin",
+    "pages/import/import","pages/check/check"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTitleText": "快递入库",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F5F6F8"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#86909C",
+    "selectedColor": "#165DFF",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/add/add",
+        "text": "录入"
+      },
+      {
+        "pagePath": "pages/scan/scan",
+        "text": "扫码入库"
+      },
+      {
+        "pagePath": "pages/list/list",
+        "text": "订单"
+      },
+      {
+        "pagePath": "pages/export/export",
+        "text": "统计"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}
+

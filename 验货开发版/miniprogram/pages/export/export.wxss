@@ -1,0 +1,256 @@
+.head {
+  padding: 16rpx 8rpx 28rpx;
+}
+
+.head-title {
+  font-size: 42rpx;
+  font-weight: 700;
+}
+
+.head-desc {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: #86909C;
+}
+
+/* ---------- 统计卡 ---------- */
+.stat-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.stat {
+  width: 47.6%;
+  box-sizing: border-box;
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 28rpx 26rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(29, 33, 41, 0.04);
+  display: flex;
+  flex-direction: column;
+}
+
+.stat.highlight {
+  background: linear-gradient(135deg, #165DFF 0%, #4A8BFF 100%);
+  box-shadow: 0 12rpx 28rpx rgba(22, 93, 255, 0.24);
+}
+
+.stat.pending {
+  background: #FFF7ED;
+}
+
+.stat-num {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #1D2129;
+  font-family: "SF Mono", "DIN Alternate", Menlo, Consolas, monospace;
+  line-height: 1.2;
+}
+
+.stat.highlight .stat-num {
+  color: #fff;
+  font-size: 40rpx;
+}
+
+.stat.pending .stat-num {
+  color: #FF7D00;
+}
+
+.stat-label {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #86909C;
+}
+
+.stat.highlight .stat-label {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.stat.pending .stat-label {
+  color: #C97B2E;
+}
+
+/* ---------- 进度 ---------- */
+.progress-card {
+  margin-bottom: 0;
+}
+
+.progress-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 18rpx;
+}
+
+.progress-title {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.progress-num {
+  font-size: 24rpx;
+  color: #86909C;
+}
+
+.progress-bar {
+  height: 16rpx;
+  border-radius: 10rpx;
+  background: #F2F3F5;
+  overflow: hidden;
+}
+
+.progress-inner {
+  height: 100%;
+  border-radius: 10rpx;
+  background: linear-gradient(90deg, #00B42A, #23C343);
+  transition: width 0.4s ease;
+}
+
+.progress-foot {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16rpx;
+  font-size: 22rpx;
+  color: #86909C;
+}
+
+/* ---------- 待收货 ---------- */
+.pending-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #F2F3F5;
+}
+
+.pending-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.pending-no {
+  font-size: 26rpx;
+  color: #1D2129;
+  word-break: break-all;
+}
+
+.pending-style {
+  font-size: 22rpx;
+  color: #86909C;
+  margin-top: 4rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pending-time {
+  font-size: 22rpx;
+  color: #C9CDD4;
+  margin-left: 16rpx;
+  flex-shrink: 0;
+}
+
+.pending-more {
+  padding: 20rpx 0 24rpx;
+  text-align: center;
+  font-size: 22rpx;
+  color: #C9CDD4;
+}
+
+/* ---------- 导出 ---------- */
+.export-card {
+  padding-bottom: 12rpx;
+}
+
+.export-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #F2F3F5;
+}
+
+.export-item:last-child {
+  border-bottom: none;
+}
+
+.export-hover {
+  opacity: 0.7;
+}
+
+.export-icon {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 18rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  font-weight: 600;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.export-icon.blue {
+  background: #E8F0FF;
+  color: #165DFF;
+}
+
+.export-icon.orange {
+  background: #FFF3E6;
+  color: #FF7D00;
+}
+
+.export-icon.green {
+  background: #E8FFEA;
+  color: #00B42A;
+}
+
+.export-icon.gray {
+  background: #F2F3F5;
+  color: #4E5969;
+}
+
+.export-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.export-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1D2129;
+}
+
+.export-desc {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: #86909C;
+}
+
+.export-arrow {
+  font-size: 40rpx;
+  color: #C9CDD4;
+  margin-left: 12rpx;
+}
+
+/* ---------- 底部操作 ---------- */
+.sub-actions {
+  margin-top: 32rpx;
+}
+
+.sub-actions .btn + .btn {
+  margin-top: 20rpx;
+}
+
+.foot-tip {
+  margin-top: 28rpx;
+  text-align: center;
+  font-size: 22rpx;
+  color: #C9CDD4;
+  line-height: 1.7;
+  padding: 0 40rpx;
+}

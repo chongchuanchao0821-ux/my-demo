@@ -29,7 +29,7 @@
 <view>{{u.account}} {{u.order}}　¥{{u.price}}　{{u.state}}</view>
 <view wx:if="{{u.alias}}">同款可发 {{u.alias}}</view>
 <view class="hint">{{u.shelf}} {{u.batch}} {{u.reason}} {{u.returnNo}} {{u.refund?'已退 ¥'+u.refund:''}}</view>
-<button wx:if="{{binding ? u.state==='待验' : false}}" bindtap="bind" data-i="{{idx}}">选中此件</button>
+<view class="hint" wx:for="{{u.history}}" wx:key="index">{{item}}</view><button wx:if="{{binding ? u.state==='待验' : false}}" bindtap="bind" data-i="{{idx}}">选中此件</button>
 <view class="tools">
 <text wx:if="{{u.state==='待验'}}" bindtap="edit" data-i="{{idx}}" data-k="sku" data-label="补录货号">改货号</text>
 <text wx:if="{{u.state==='待验'}}" bindtap="edit" data-i="{{idx}}" data-k="alias" data-label="确认同款辅助货号">同款号</text>
@@ -38,4 +38,5 @@
 </view></view></block></view>
 <view class="cardx"><view class="title">本机验货记录</view>
 <view wx:for="{{packs}}" wx:key="no" class="line" data-no="{{item.no}}" bindtap="open">{{item.no}} · {{item.count}} 件<view class="hint">{{item.states}}</view></view></view></view>
+
 

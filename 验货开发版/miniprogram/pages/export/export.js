@@ -2,6 +2,7 @@ const store = require('../../utils/store')
 const auth = require('../../utils/auth')
 const { formatMoney, formatListTime } = require('../../utils/format')
 const { exportOrders, buildCsv } = require('../../utils/excel')
+const ledger = require('../check/ledger')
 
 Page({
   data: {
@@ -39,6 +40,9 @@ Page({
     const all = store.getAll()
     const stats = store.stats(all)
     const pending = all.filter(item => item.status === 'pending')
+    const user = auth.currentUser()
+    const inspection = user && wx.getStorageSync('inspection_local_v1_' + user.username)
+    const trade = ledger.report(inspection && inspection.packs || [])
 
     this.setData({
       hasData: all.length > 0,
@@ -52,7 +56,8 @@ Page({
         qty: item.qty,
         createdAtText: formatListTime(item.createdAt)
       })),
-      pendingRest: Math.max(0, pending.length - 5)
+      pendingRest: Math.max(0, pending.length - 5),
+      trade
     })
   },
 

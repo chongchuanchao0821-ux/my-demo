@@ -16,5 +16,6 @@ function match(units,bindings,barcode){
  if(hits.length>1&&hits.some(i=>units[i].order!==units[hits[0]].order))return -3
  return hits.length?hits[0]:-1
 }
-const next={'待验':['已验','异常'],'异常':['待验','退货中'],'已验':['寄售在途','退货中'],'寄售在途':['得物寄售','已验'],'得物寄售':['已售','退回在途'],'退回在途':['已验'],'退货中':['已退款','异常']}
+const next={'待验':['已验','异常'],'异常':['待验','退货中'],'已售':['已验'],'已验':['已售','寄售在途','退货中'],'寄售在途':['得物寄售','已验'],'得物寄售':['已售','退回在途'],'退回在途':['已验'],'退货中':['已退款','异常']}
 module.exports={cents,split,key,match,next,code}
+

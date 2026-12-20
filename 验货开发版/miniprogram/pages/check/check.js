@@ -12,7 +12,7 @@ Page({
  },
  showPack(no){
  const p=this.db.packs.find(x=>x.no===no)
- const units=(p?p.units:[]).map(u=>Object.assign({},u,{price:money(u.cents),actions:L.next[u.state]||[]}))
+ const units=(p?p.units:[]).map(u=>Object.assign({},u,{price:money(u.cents),actions:(u.state==='已售'?[]:L.next[u.state]||[]).concat(u.state==='已售'?[u.sale?'销售退回':'补录销售']:[],['费用']),history:(u.events||[]).map(e=>new Date(e.at).toLocaleDateString()+' '+e.state+(e.amount!=null?' ¥'+money(e.amount):'')+' '+(e.note||''))}))
  this.setData({no,active:no,units,pending:units.filter(u=>u.state==='待验').length,rows:[],total:'',average:'',form:blank(),message:'',binding:'',packs:this.db.packs.map(p=>({no:p.no,count:p.units.length,states:Array.from(new Set(p.units.map(u=>u.state))).join(' / ')})).reverse()})
  },
  write(db,no){
@@ -54,7 +54,7 @@ Page({
  try{amounts=L.split(total,rows.length)}catch(e){return toast(e.message)}
  const db=JSON.parse(JSON.stringify(this.db))
  if(db.packs.some(p=>p.no===active))return toast('此单已存在')
- db.packs.push({no:active,units:rows.map((u,i)=>Object.assign({},u,{cents:amounts[i]}))})
+ db.packs.push({no:active,at:Date.now(),units:rows.map((u,i)=>Object.assign({},u,{cents:amounts[i],events:[]}))})
  if(this.write(db,active))toast('已保存，请逐件扫码')
  },
  product(){
@@ -85,6 +85,17 @@ Page({
  const u=p.units[i]
  if(state&&!(L.next[u.state]||[]).includes(state))return toast('状态已变化，请重新核对')
  if(binding)db.bindings.push(binding)
+ if(fields.event){
+   const events=(u.events||[]).slice()
+   let replaced=false
+   if(fields.event.state==='已售'){
+     for(let j=events.length-1;j>=0;j--)if(events[j].state==='已售'&&!Number(events[j].amount)){
+       events[j]=Object.assign({},events[j],fields.event);replaced=true;break
+     }
+   }
+   u.events=replaced?events:events.concat(fields.event)
+   delete fields.event
+ }else if(state)u.events=(u.events||[]).concat({at:Date.now(),state,note:fields.returnNo||fields.batch||fields.reason||'',amount:fields.refund?L.cents(fields.refund):null})
  if(state)u.state=state
  Object.assign(u,fields)
  this.write(db,p.no)
@@ -98,9 +109,27 @@ Page({
  },
  move(e){
  const {i,s}=e.currentTarget.dataset
+ const no=this.data.active,u=this.data.units[i]
+ if(!u||!u.actions.includes(s))return
+ if(['已售','费用','销售退回','补录销售'].includes(s)){
+   const fee=s==='费用',back=s==='销售退回'
+   const title=fee?'运费或手续费（元）':back?'实际退给买家的金额':'销售收入（元，费用另记）'
+   return wx.showModal({title,editable:true,success:r=>{
+     if(!r.confirm||no!==this.data.active||this.data.units[i]!==u)return
+     let amount
+     try{amount=L.cents((r.content||'').trim())}catch(err){return toast(err.message)}
+     if(!amount||back&&amount>L.cents(u.sale))return toast('请核对金额')
+     wx.showModal({title:fee?'登记费用':back?'确认退款并恢复库存？':'确认销售出库？',content:[u.sku,u.color,u.size,'¥'+money(amount)].join(' '),success:a=>{
+       if(!a.confirm||no!==this.data.active||this.data.units[i]!==u)return
+       const fields={event:{state:fee||back?s:'已售',amount,at:Date.now()}}
+       if(!fee)fields.sale=back?'':money(amount)
+       this.change(i,fee||s==='补录销售'?null:back?'已验':'已售',fields)
+     }})
+   }})
+ }
  const title={'退货中':'填写退货快递单号','已退款':'填写实际退款金额','异常':'填写异常原因','寄售在途':'填写寄售批次或运单'}[s]
  wx.showModal({title:title||('确认转为'+s+'？'),editable:!!title,success:r=>{
- if(!r.confirm)return
+ if(!r.confirm||no!==this.data.active)return
  let fields={}
  if(title){
  const v=(r.content||'').trim()
@@ -112,5 +141,6 @@ Page({
  }})
  }
 })
+
 
 

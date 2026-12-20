@@ -13,6 +13,21 @@
   color: #86909C;
 }
 
+.trade-card { margin-bottom: 22rpx; padding: 28rpx; }
+.trade-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22rpx 12rpx; padding: 12rpx 0 22rpx; }
+.trade-grid > view { display: flex; flex-direction: column; min-width: 0; }
+.trade-value { font-size: 32rpx; font-weight: 700; color: #1D2129; font-family: Menlo, Consolas, monospace; }
+.trade-label,.trade-note { margin-top: 5rpx; font-size: 22rpx; color: #86909C; }
+.trade-note { line-height: 1.6; }
+.trade-warning { margin-top: 14rpx; padding: 14rpx 18rpx; border-radius: 12rpx; color: #B76E00; background: #FFF7E8; font-size: 22rpx; line-height: 1.6; }
+.stock-summary,.trend-list { margin-top: 22rpx; padding-top: 20rpx; border-top: 1rpx solid #F2F3F5; }
+.stock-title { margin-bottom: 12rpx; font-size: 24rpx; font-weight: 600; color: #4E5969; }
+.stock-row,.trend-row { display: flex; align-items: center; justify-content: space-between; gap: 14rpx; padding: 9rpx 0; font-size: 22rpx; color: #4E5969; }
+.stock-row text:first-child { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.trend-track { flex: 1; height: 12rpx; border-radius: 8rpx; background: #F2F3F5; overflow: hidden; }
+.trend-bar { height: 100%; border-radius: 8rpx; background: #00B42A; }
+.trend-bar.negative { background: #F53F3F; }
+
 /* ---------- 统计卡 ---------- */
 .stat-grid {
   display: flex;

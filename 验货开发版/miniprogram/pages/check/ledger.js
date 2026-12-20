@@ -13,7 +13,20 @@ function report(packs){
    stock.set(name,(stock.get(name)||0)+1)
   }
   const events=unit.events||[]
-  if(unit.state==='已售'&&!unit.sale)result.unpriced++
+  const recordedSale=events.some(event=>event.state==='已售')
+  if(unit.state==='已售'&&!unit.sale&&!recordedSale)result.unpriced++
+  // Older builds could mark an item sold without writing a monetary event.
+  // Include its saved sale amount once so upgrading does not erase revenue.
+  const legacySale=unit.state==='已售'&&unit.sale&&!recordedSale
+  if(legacySale){
+   const amount=Math.round(Number(unit.sale)*100)
+   if(Number.isFinite(amount)&&amount>0){
+    const date=new Date(unit.soldAt||unit.updatedAt||unit.createdAt||Date.now())
+    const key=date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0')
+    const month=months[key]||(months[key]={sales:0,returns:0,fees:0,cogs:0})
+    result.sales+=amount;result.sold++;result.cogs+=cost;month.sales+=amount;month.cogs+=cost
+   }
+  }
   for(const event of events){
    const amount=Number(event.amount)||0
    const date=new Date(event.at||Date.now()),key=date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0')

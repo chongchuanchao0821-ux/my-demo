@@ -1,5 +1,5 @@
 <view class="work">
-<view class="hero">到家拆包<view class="hint">验货清单仅本机保存 · 不改变原订单状态</view>
+<view class="hero">到家拆包<view class="hint">同一微信及登录账号共享验货和销售流水，照片仅存本机</view><button class="sub" loading="{{syncing}}" disabled="{{syncing}}" bindtap="syncNow">同步验货与销售流水</button><view class="hint">{{syncTip || "修改后请点同步，换机请先同步再录入"}}</view>
 <button bindtap="scan">扫描快递面单</button>
 <view class="row"><input placeholder="输入快递单号" value="{{no}}" data-k="no" bindinput="input"/><button bindtap="open">查包</button></view></view>
 <view wx:if="{{active}}" class="cardx">
@@ -38,5 +38,6 @@
 </view></view></block></view>
 <view class="cardx"><view class="title">本机验货记录</view>
 <view wx:for="{{packs}}" wx:key="no" class="line" data-no="{{item.no}}" bindtap="open">{{item.no}} · {{item.count}} 件<view class="hint">{{item.states}}</view></view></view></view>
+
 
 

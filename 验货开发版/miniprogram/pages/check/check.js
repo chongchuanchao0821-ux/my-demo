@@ -15,7 +15,32 @@ Page({
  const units=(p?p.units:[]).map(u=>Object.assign({},u,{price:money(u.cents),actions:(u.state==='已售'?[]:L.next[u.state]||[]).concat(u.state==='已售'?[u.sale?'销售退回':'补录销售']:[],['费用']),history:(u.events||[]).map(e=>new Date(e.at).toLocaleDateString()+' '+e.state+(e.amount!=null?' ¥'+money(e.amount):'')+' '+(e.note||''))}))
  this.setData({no,active:no,units,pending:units.filter(u=>u.state==='待验').length,rows:[],total:'',average:'',form:blank(),message:'',binding:'',packs:this.db.packs.map(p=>({no:p.no,count:p.units.length,states:Array.from(new Set(p.units.map(u=>u.state))).join(' / ')})).reverse()})
  },
+ async syncNow(){
+ if(this.data.syncing)return
+ if(this.data.rows.length||this.data.total||Object.values(this.data.form).some(Boolean))return toast('请先保存或清空草稿')
+ const user=require('../../utils/auth').currentUser()
+ if(!user||this.key!==storage+'_'+user.username)return
+ const before=this.db
+ this.setData({syncing:true})
+ try{
+   const next=await require('./sync').sync(before,async data=>{
+     const response=await wx.cloud.callFunction({name:'inspectionSyncV2',data:{...data,user:user.username}})
+     return response.result
+   })
+   if(before!==this.db||this.data.rows.length||this.data.total||Object.values(this.data.form).some(Boolean))throw Error('本机已变化，请重试同步')
+   const disk=wx.getStorageSync(this.key)
+   if(disk&&JSON.stringify(disk)!==JSON.stringify(before))throw Error('请重新进入验货页再同步')
+   wx.setStorageSync(this.key,next)
+   this.db=next
+   this.showPack(this.data.active)
+   this.setData({syncTip:'已同步 '+next.packs.length+' 个包裹'})
+ }catch(e){
+   this.setData({syncTip:e.errMsg?'同步失败，请检查网络和云环境后重试':e.message})
+ }finally{this.setData({syncing:false})}
+ },
  write(db,no){
+ db.dirty=true
+ this.setData({syncTip:'有本机修改，请同步'})
  try{wx.setStorageSync(this.key,db)}catch(e){toast('保存失败，请检查本机空间');return false}
  this.db=db;this.showPack(no);return true
  },
@@ -86,6 +111,8 @@ Page({
  if(state&&!(L.next[u.state]||[]).includes(state))return toast('状态已变化，请重新核对')
  if(binding)db.bindings.push(binding)
  if(fields.event){
+   const operator=require('../../utils/auth').currentUser()
+   fields.event=Object.assign({operator:operator&&operator.username||''},fields.event)
    const events=(u.events||[]).slice()
    let replaced=false
    if(fields.event.state==='已售'){
@@ -95,7 +122,10 @@ Page({
    }
    u.events=replaced?events:events.concat(fields.event)
    delete fields.event
- }else if(state)u.events=(u.events||[]).concat({at:Date.now(),state,note:fields.returnNo||fields.batch||fields.reason||'',amount:fields.refund?L.cents(fields.refund):null})
+ }else if(state){
+   const operator=require('../../utils/auth').currentUser()
+   u.events=(u.events||[]).concat({at:Date.now(),state,note:fields.returnNo||fields.batch||fields.reason||'',amount:fields.refund?L.cents(fields.refund):null,operator:operator&&operator.username||''})
+ }
  if(state)u.state=state
  Object.assign(u,fields)
  this.write(db,p.no)

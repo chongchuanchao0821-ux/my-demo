@@ -1,6 +1,6 @@
 <view class="page"><navigator url="/pages/check/check" style="padding:24rpx;background:#075d56;color:white;border-radius:18rpx;margin-bottom:20rpx">集中验货　·　分码录入 / 寄售 / 退货　›</navigator>
   <view class="quickbox">
-    <view class="qtitle">快捷录单 · 1.2.8</view>
+    <view class="qtitle">快捷录单 · 1.2.12</view>
     <view>本机读图 · 同一笔订单可选 1 至 6 张，核对后填表</view>
     <view class="qrow"><view bindtap="chooseOrders">{{busy?'识别中…':'选订单截图'}}</view><view bindtap="pasteOrder">粘贴并识别</view></view>
     <view class="qtools">

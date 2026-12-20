@@ -11,7 +11,7 @@
       <view><text class="trade-value">¥{{trade.returns}}</text><text class="trade-label">销售退款</text></view>
       <view><text class="trade-value">¥{{trade.cogs}}</text><text class="trade-label">已售商品成本</text></view>
       <view><text class="trade-value">¥{{trade.fees}}</text><text class="trade-label">运费及手续费</text></view>
-      <view><text class="trade-value">¥{{trade.profit}}</text><text class="trade-label">销售毛利</text></view>
+      <view><text class="trade-value">¥{{trade.profit}}</text><text class="trade-label">经营利润</text></view>
       <view><text class="trade-value">¥{{trade.cash}}</text><text class="trade-label">累计净现金流</text></view>
     </view>
     <view class="trade-note">已验库存 {{trade.available}} 件 · 已售 {{trade.sold}} 件 · 采购 ¥{{trade.purchase}} · 采购退款 ¥{{trade.purchaseRefunds}}<text wx:if="{{trade.unpriced}}"> · {{trade.unpriced}} 件销售缺少收入</text></view>
